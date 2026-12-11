@@ -1,0 +1,20 @@
+# OmniSight AI — runtime dependencies
+#
+# Every package below is imported unconditionally by modules/__init__.py or by
+# advanced_osint_tool.py, so all of them are required for the CLI to start:
+#   requests      -> modules/*, reports
+#   colorama      -> advanced_osint_tool.py, osint_gui.py
+#   dnspython     -> DNS enumeration
+#   pyyaml        -> utils/config.py (osint_config.yaml)
+#   Pillow        -> modules/metadata_extract.py, modules/reverse_image.py
+#   cryptography  -> modules/ssl_analysis.py (x509 parsing)
+requests>=2.28.0
+colorama>=0.4.6
+dnspython>=2.3.0
+pyyaml>=6.0
+Pillow>=9.0.0
+cryptography>=41.0.0
+
+# Web dashboard (optional, needed only for `--dashboard` / omnisight-dashboard)
+fastapi>=0.104.0
+uvicorn>=0.24.0

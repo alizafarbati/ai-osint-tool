@@ -6,7 +6,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=flat-square&logo=python)](https://python.org)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-2.0.0-orange?style=flat-square)](https://github.com/AliZafar780/ai-osint-tool)
+[![Version](https://img.shields.io/badge/Version-2.0.0-orange?style=flat-square)](https://github.com/alizafarbati/ai-osint-tool)
 [![AI](https://img.shields.io/badge/AI-Groq%20Llama%203-purple?style=flat-square)](#ai-analysis)
 [![Modules](https://img.shields.io/badge/Modules-20%2B-blueviolet?style=flat-square)](#intelligence-modules)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey?style=flat-square)](#installation)
@@ -32,6 +32,7 @@
 - [Output Caching](#output-caching)
 - [Architecture](#architecture)
 - [Security Considerations](#security-considerations)
+- [Testing](#testing)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
 - [License](#license)
@@ -157,20 +158,28 @@ Advanced web technology detection with **100+ signatures** covering web servers,
 
 ```bash
 # Clone the repository
-git clone https://github.com/AliZafar780/ai-osint-tool.git
+git clone https://github.com/alizafarbati/ai-osint-tool.git
 cd ai-osint-tool
 
-# Install core dependencies
+# Install core dependencies (requests, colorama, dnspython, pyyaml, Pillow, cryptography)
 pip install -r requirements.txt
 
 # Install optional dependencies for full functionality
-pip install fastapi uvicorn groq  # Dashboard + AI
+pip install fastapi uvicorn  # Web dashboard (add `stem` for Tor support)
 
 # (Optional) Virtual environment
 python -m venv venv
 source venv/bin/activate  # Linux/macOS
 # venv\Scripts\activate   # Windows
 pip install -r requirements.txt
+```
+
+Or run the helper script, which creates `osint_venv/`, installs `requirements.txt`
+and prepares the output directory:
+
+```bash
+chmod +x setup_osint.sh
+./setup_osint.sh
 ```
 
 ### Dependencies
@@ -189,8 +198,10 @@ pip install -r requirements.txt
 | Package | Purpose |
 |---|---|
 | `fastapi` + `uvicorn` | Web dashboard |
-| `groq` | AI analysis client |
 | `stem` | Tor controller for dark web |
+
+> The AI analysis module talks to `api.groq.com` over plain HTTPS with `requests`,
+> so the `groq` SDK is **not** required.
 
 ---
 
@@ -489,6 +500,27 @@ See [SECURITY.md](SECURITY.md) for the responsible disclosure process.
 
 ---
 
+## Testing
+
+The suite is offline and side-effect free — it never resolves a DNS name, opens a socket, or calls Shodan/VirusTotal/Groq/URLScan:
+
+```bash
+pip install -r requirements-dev.txt
+pytest tests -q
+```
+
+Current result on Windows 11 / CPython 3.12.14:
+
+```
+23 passed
+```
+
+Covered: the full module import graph, the `ModuleResult` contract (defaults, failure truthiness, JSON round-trip), every one of the 11 intelligence modules' declared contract and unique names, YAML config loading, the in-memory cache, FastAPI dashboard construction, and the CLI's option surface.
+
+Intelligence gathering itself is not exercised in tests, because it requires live third-party APIs and authorization to query them.
+
+---
+
 ## Troubleshooting
 
 | Issue | Likely Cause | Solution |
@@ -516,7 +548,7 @@ Contributions are welcome! Areas for contribution:
 - **New data sources** (more threat feeds, blockchain explorers)
 - **Documentation** (tutorials, video guides, use cases)
 
-Please see [CONTRIBUTING](https://github.com/AliZafar780/ai-osint-tool/blob/main/CONTRIBUTING.md) guidelines.
+Please see the [CONTRIBUTING](https://github.com/alizafarbati/ai-osint-tool/blob/main/.github/CONTRIBUTING.md) guidelines.
 
 ---
 
@@ -528,7 +560,7 @@ Distributed under the **MIT License**. See [LICENSE](LICENSE) for full terms.
 
 ## Author
 
-**Ali Zafar** ([@AliZafar780](https://github.com/AliZafar780))
+**Ali Zafar** ([@alizafarbati](https://github.com/alizafarbati))
 
 ---
 

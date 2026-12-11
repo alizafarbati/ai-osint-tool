@@ -22,6 +22,7 @@ wheels/
 
 # Virtual Environment
 venv/
+.venv/
 env/
 ENV/
 
@@ -38,9 +39,19 @@ Thumbs.db
 
 # Output files
 *.txt
+!requirements.txt
+!requirements-dev.txt
 *.log
 *.json
 *.csv
+
+# Test / tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
 
 # API Keys
 *.key

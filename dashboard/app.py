@@ -18,8 +18,6 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 try:
     from fastapi import FastAPI, HTTPException, Query, Request, BackgroundTasks
     from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
-    from fastapi.staticfiles import StaticFiles
-    from fastapi.templating import Jinja2Templates
     from fastapi.middleware.cors import CORSMiddleware
     from pydantic import BaseModel
     FASTAPI_AVAILABLE = True
@@ -38,12 +36,25 @@ from reports.markdown_report import MarkdownReportGenerator
 from reports.html_report import HTMLReportGenerator
 
 
-class ScanRequest(BaseModel):
-    """API scan request model."""
-    target: str
-    modules: Optional[List[str]] = None
-    analysis_type: Optional[str] = "full"
-    output_formats: Optional[List[str]] = None
+if FASTAPI_AVAILABLE:
+
+    class ScanRequest(BaseModel):
+        """API scan request model."""
+
+        target: str
+        modules: Optional[List[str]] = None
+        analysis_type: Optional[str] = "full"
+        output_formats: Optional[List[str]] = None
+
+else:
+    # Placeholder so this module still imports when the dashboard extras are absent.
+    # DashboardApp.__init__ raises the actionable ImportError instead of a NameError
+    # at import time -- the previous behaviour crashed before the friendly message ran.
+    class ScanRequest:  # type: ignore[no-redef]
+        """Stand-in used when FastAPI/Pydantic are not installed."""
+
+        def __init__(self, **kwargs: Any) -> None:
+            self.__dict__.update(kwargs)
 
 
 class DashboardApp:
