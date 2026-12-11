@@ -12,7 +12,7 @@ setup(
     long_description_content_type="text/markdown",
     author="Ali Zafar",
     author_email="",
-    url="https://github.com/AliZafar780/ai-osint-tool",
+    url="https://github.com/alizafarbati/ai-osint-tool",
     packages=find_packages(),
     py_modules=["advanced_osint_tool", "osint_gui"],
     install_requires=[
