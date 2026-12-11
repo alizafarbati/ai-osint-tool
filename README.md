@@ -32,6 +32,7 @@
 - [Output Caching](#output-caching)
 - [Architecture](#architecture)
 - [Security Considerations](#security-considerations)
+- [Testing](#testing)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
 - [License](#license)
@@ -496,6 +497,27 @@ User Input (CLI/Dashboard)
 ### Reporting Vulnerabilities
 
 See [SECURITY.md](SECURITY.md) for the responsible disclosure process.
+
+---
+
+## Testing
+
+The suite is offline and side-effect free — it never resolves a DNS name, opens a socket, or calls Shodan/VirusTotal/Groq/URLScan:
+
+```bash
+pip install -r requirements-dev.txt
+pytest tests -q
+```
+
+Current result on Windows 11 / CPython 3.12.14:
+
+```
+23 passed
+```
+
+Covered: the full module import graph, the `ModuleResult` contract (defaults, failure truthiness, JSON round-trip), every one of the 11 intelligence modules' declared contract and unique names, YAML config loading, the in-memory cache, FastAPI dashboard construction, and the CLI's option surface.
+
+Intelligence gathering itself is not exercised in tests, because it requires live third-party APIs and authorization to query them.
 
 ---
 
