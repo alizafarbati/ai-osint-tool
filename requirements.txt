@@ -16,5 +16,5 @@ Pillow>=9.0.0
 cryptography>=41.0.0
 
 # Web dashboard (optional, needed only for `--dashboard` / omnisight-dashboard)
-fastapi>=0.104.0
+fastapi>=0.162.5
 uvicorn>=0.24.0
