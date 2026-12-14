@@ -13,7 +13,7 @@ colorama>=0.4.6
 dnspython>=2.3.0
 pyyaml>=6.0
 Pillow>=9.0.0
-cryptography>=41.0.0
+cryptography>=51.0.1
 
 # Web dashboard (optional, needed only for `--dashboard` / omnisight-dashboard)
 fastapi>=0.104.0
