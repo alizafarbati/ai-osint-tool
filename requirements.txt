@@ -17,4 +17,4 @@ cryptography>=41.0.0
 
 # Web dashboard (optional, needed only for `--dashboard` / omnisight-dashboard)
 fastapi>=0.104.0
-uvicorn>=0.24.0
+uvicorn>=0.54.0
